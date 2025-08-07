@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Redirecionando...</title>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const origem = params.get("utm_source") || "desconhecida";
+    const numero = "555399023805"; 
+    const horario = new Date().toLocaleString("pt-BR");
+
+    const webhookUrl = "https://script.google.com/macros/s/AKfycbyQmB5zpE_xHiKXAFhR2t-hfEd8hQBex_VL7Nr4KxrtWEL60DFWHrLEsW_c1ZZAllLGRg/exec"; // <- 
+
+    // Envia os dados pra planilha
+    fetch(webhookUrl, {
+      method: "POST",
+      body: JSON.stringify({ origem, horario }),
+      headers: { "Content-Type": "application/json" },
+    });
+
+    // Redireciona pro WhatsApp
+    setTimeout(() => {
+      const link = `https://wa.me/${numero}?text=Olá!`;
+      window.location.href = link;
+    }, 500);
+  </script>
+</head>
+<body>
+  <p>Redirecionando para o WhatsApp...</p>
+</body>
+</html>
